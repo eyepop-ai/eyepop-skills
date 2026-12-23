@@ -102,7 +102,7 @@ const endpoint = await EyePop.workerEndpoint({
 ```
 
 - Name a model with `ability: '<alias>:<tag>'` or, for a dashboard-trained model, `abilityUuid`. `model` and `modelUuid` are deprecated spellings.
-- A custom VLM ability carries its prompt server-side; reference it by alias and send no prompt. `eyepop.localize-objects:latest` is the open-vocabulary exception and takes `params: { prompts: [{ prompt: 'person' }] }`.
+- A custom VLM ability carries its prompt server-side; reference it by alias and send no prompt. `eyepop.grounding-dino.detect:latest` is the open-vocabulary exception and takes `params: { prompts: [{ prompt: 'person' }] }`.
 - A `tracking` component beside the second inference inside the crop targets gives each object a stable `trackId`; feed it one video or stream, since tracking state resets between separate uploads.
 
 ## Reading results

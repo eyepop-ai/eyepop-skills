@@ -117,7 +117,7 @@ pop = Pop(components=[
 ```
 
 - Name a model with `ability="<alias>:<tag>"`. `abilityUuid="<uuid>"` is the fallback for a model trained in the dashboard that has no alias yet; the two are mutually exclusive, and `model` and `modelUuid` are deprecated spellings.
-- A custom VLM ability carries its prompt server-side: reference it by alias and send no prompt at inference. The exception is `eyepop.localize-objects:latest`, an open-vocabulary detector that takes `params={"prompts": [{"prompt": "person"}]}`.
+- A custom VLM ability carries its prompt server-side: reference it by alias and send no prompt at inference. The exception is `eyepop.grounding-dino.detect:latest`, an open-vocabulary detector that takes `params={"prompts": [{"prompt": "person"}]}`.
 - `TrackingComponent` sits beside the second inference inside `CropForward.targets` and gives each object a stable `trackId` across frames. Tracking state lives in the endpoint, so feed it one `upload(video)` or `load_from(rtsp)`; uploading extracted frames one by one resets it.
 - `InferenceComponent(targetFps=...)` rates one component; `fps` on the source rates the whole Pop.
 - Component types: `InferenceComponent`, `TrackingComponent`, `ContourFinderComponent`, `ComponentFinderComponent`, `ForwardComponent`.

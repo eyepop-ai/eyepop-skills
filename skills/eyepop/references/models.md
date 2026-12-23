@@ -12,7 +12,7 @@ Every pretrained model is referenced by alias with a tag, `eyepop.person:latest`
 | `eyepop.vehicle.license-plate:latest` | License plates, usually on a vehicle crop | `license-plate` |
 | `eyepop.device:latest` | Electronic devices | `clock, laptop, mouse, remote, keyboard, cell phone` |
 | `eyepop.sports:latest` | Sports equipment | `frisbee, skis, snowboard, sports ball, kite, baseball bat, baseball glove, skateboard, surfboard, tennis racket` |
-| `eyepop.localize-objects:latest` | Objects named in a prompt, no fixed label set | open vocabulary; takes `params={"prompts": [{"prompt": "person"}]}` in a Pop |
+| `eyepop.grounding-dino.detect:latest` | Objects named in a prompt, no fixed label set | open vocabulary; takes `params={"prompts": [{"prompt": "person"}]}` in a Pop |
 
 ## Person analysis
 
@@ -41,7 +41,7 @@ Every pretrained model is referenced by alias with a tag, `eyepop.person:latest`
 
 Structured OCR abilities that return typed fields (driver's license, invoice, and so on) live in the Abilities Hub; list yours with `eyepop get abilities -q ocr`.
 
-`eyepop.image-contents:latest` is deprecated. Code that used it for free-text description moves to a custom `describe` ability ([abilities.md](abilities.md)).
+For a free-text answer about an image, use `eyepop.vlm.image:latest` with `params={"prompt": "..."}`, one prompt and not a list, or a custom `describe` ability ([abilities.md](abilities.md)).
 
 ## Segmentation
 
