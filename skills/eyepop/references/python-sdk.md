@@ -47,7 +47,7 @@ with EyePopSdk.sync_worker(pop=pop) as endpoint:
 | `sync_worker()` with no `pop` | Reuses an existing non-persistent session when one exists |
 | `sync_worker(session_uuid="...")` or `EYEPOP_SESSION_UUID` | Attaches to a persistent **deployment**; the Pop was fixed when `eyepop create deployment` made it, so pass none |
 
-Deployments need a plan that includes them; a `403` on create means the current plan does not. Other variables: `EYEPOP_ACCOUNT_ID` (needed by some Data API calls), `EYEPOP_URL`, `EYEPOP_LOG_LEVEL`, `EYEPOP_LOCAL_MODE`.
+Deployments need a plan that includes them; a `403` on create means the current plan does not. Other variables: `EYEPOP_ACCOUNT_UUID` (needed by some Data API calls), `EYEPOP_URL`, `EYEPOP_LOG_LEVEL`, `EYEPOP_LOCAL_MODE`.
 
 ## Submitting media
 

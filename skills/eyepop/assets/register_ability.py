@@ -4,7 +4,7 @@
     python register_ability.py
 
 Fill in NAMESPACE, TASK, NAME, PROMPT, and CLASSES below, then run it once. It needs
-EYEPOP_API_KEY and EYEPOP_ACCOUNT_ID (see env.example). The alias must start with your
+EYEPOP_API_KEY and EYEPOP_ACCOUNT_UUID (see env.example). The alias must start with your
 account's namespace prefix; copy it from an existing alias in `eyepop get abilities --mine`
 or the dashboard. TASK sets the result shape: image-classify answers in classes, describe in texts.
 """
@@ -34,7 +34,8 @@ PROMPT = 'Determine whether the person is wearing a safety helmet. Return exactl
 CLASSES = ["helmet", "no_helmet"]   # leave empty for a describe ability
 
 ALIAS = f"{NAMESPACE}.{TASK}.{NAME}"
-ACCOUNT_UUID = os.environ["EYEPOP_ACCOUNT_ID"]
+# An .env copied from an earlier env.example still sets EYEPOP_ACCOUNT_ID.
+ACCOUNT_UUID = os.environ.get("EYEPOP_ACCOUNT_UUID") or os.environ["EYEPOP_ACCOUNT_ID"]
 
 
 def register() -> str:
