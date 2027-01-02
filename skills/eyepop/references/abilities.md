@@ -5,7 +5,7 @@ An **ability** is a prompt, an optional fixed label set, and runtime config (`im
 ## Create
 
 ```bash
-eyepop create ability --name helmet \
+eyepop create ability --name <your-namespace>.classify.helmet \
   --description "Flags people without a safety helmet on a construction site" \
   --prompt 'Determine whether the person is wearing a safety helmet. Return exactly one label from: ["helmet", "no_helmet"].' \
   --class helmet --class no_helmet \
@@ -16,7 +16,8 @@ eyepop create ability --name helmet \
 - `--class` (repeatable) pins the label set the raw answer is mapped into. Without classes the answer is free text.
 - `--image-size` is the main cost and speed lever: 512-640 for detection and video events, 768-1024 for documents. `--fps` samples video: 1-3 industrial, 2-5 events, 5-10 sports. `--max-new-tokens` around 10 for a label, around 350 for a description.
 - The backing model is the shared default and is not selectable.
-- `--publish` publishes the ability under the account's namespace and prints its alias. Copy the alias from the output, or later from the ALIAS column of `eyepop get abilities --mine`. A published ability is immutable.
+- `--publish` needs a name that starts with the account's namespace ([Aliases](#aliases)). Any other name is refused with `No matching namespace prefix found`, and the ability stays behind as an unpublished draft. A draft runs by its bare name, as under [Test](#test).
+- Publishing prints the alias. Copy it from the output, or later from the ALIAS column of `eyepop get abilities --mine`. A published ability is immutable.
 
 The `<task>` segment of the alias says what the ability returns: `classify` answers with a label in `classes[0].classLabel`, `describe` with text in `texts[0].text`, `find-events` with events in video.
 
@@ -26,7 +27,7 @@ The `<task>` segment of the alias says what the ability returns: `classify` answ
 eyepop run --model <your-namespace>.classify.helmet:latest --media-path sample.jpg --json
 ```
 
-The alias runs the ability as a pipeline with its own prompt, so `--prompt` is refused there. A prompted, one-off run names the ability by its bare name or UUID instead, which is the cheap way to try wordings before creating the next version:
+The alias runs the ability as a pipeline with its own prompt, so `--prompt` is refused there. A prompted, one-off run names the ability by the last part of its name or by its UUID instead, which is the cheap way to try wordings before creating the next version:
 
 ```bash
 eyepop run --model helmet --media-path sample.jpg --prompt 'Try a different wording' --no-cache

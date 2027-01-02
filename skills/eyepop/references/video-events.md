@@ -55,7 +55,7 @@ frames from across the video, so the wording can be changed and the search run a
 
 ## The ability every question runs on
 
-Each question is a prompted run, `eyepop run --model <ability> --prompt ...`. A prompted run
+Each question is a prompted run, `eyepop run --model <ability-uuid> --prompt ...`. A prompted run
 replaces the ability's prompt and answers in free text (`texts[]`), with no `classes`, so no
 class can turn a "no" into a confident label. It still keeps the ability's `image_size` and
 `max_new_tokens`, and an ability with a small `max_new_tokens` cuts answers short.

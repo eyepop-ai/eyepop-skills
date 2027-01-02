@@ -53,7 +53,7 @@
 | `--name`, `--description` | Identity. The description is also what the prompt-creation agent reads, so make it task-specific |
 | `--prompt` | The instruction to the vision-language model; name the task and restrict the outputs |
 | `--class <label>` (repeatable) | Fixed output label set the raw answer is mapped into |
-| `--publish` | Publish after creation, under the account's namespace; the CLI prints the alias that `run --model`, a Pop, and a deployment reference. The published ability is immutable ([abilities.md](abilities.md#aliases)) |
+| `--publish` | Publish after creation. `--name` must start with the account's namespace; the CLI prints the alias that `run --model`, a Pop, and a deployment reference. The published ability is immutable ([abilities.md](abilities.md#aliases)) |
 | `--public` | Make the ability public |
 | `--image-size` | Max dimension media is resized to before inference; the main cost and speed lever |
 | `--fps`, `--max-frames`, `--min-frames` | Video sampling |
