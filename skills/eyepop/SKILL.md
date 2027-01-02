@@ -160,7 +160,7 @@ When the user is building an application: Python for scripts, batch jobs, and da
 | `get accounts` refuses, `auth status` says not logged in | Running under `EYEPOP_API_KEY` alone | Expected; `--account <uuid>` to create elsewhere |
 | `403` creating a deployment | The current plan does not include deployments | Choose a plan at https://dashboard.eyepop.ai |
 | An alias is rejected | It lacks the account's namespace prefix | Copy the prefix from an existing alias in `get abilities --mine` |
-| `--prompt does not apply to <alias>` | An alias runs as a pipeline | Drop `--prompt`; the ability's own prompt runs |
+| `--prompt does not apply to <alias>` | An alias runs as a pipeline | To ask something else, name your ability by its UUID. For `eyepop.vlm.image`, pass `--pop` with `params: {"prompt": "..."}` on its inference component. Otherwise drop `--prompt`; the ability's own prompt runs |
 | Evaluation reports all-zero metrics and no error | Every asset hit the per-asset timeout | Shorter video assets, images, or an ability created with a lower `--fps`: [references/abilities.md](references/abilities.md#evaluate-against-ground-truth) |
 | A run bills cloud compute on an on-premise machine | `--model` named an ability, which is not on-premise aware | Use `--pop` |
 | A URL fails with `Resource not found. (error during pre-loading)` | The worker fetches URLs itself, and that host refused it (Wikimedia does) | Download the file and run it from disk |
